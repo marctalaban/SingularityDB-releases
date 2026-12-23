@@ -5,7 +5,7 @@
 <h1 align="center">SingularityDB</h1>
 
 <p align="center"><b>A SQL client that keeps SQL, dbt and Git in one place.</b><br/>
-PostgreSQL first. Also DuckDB, SQLite and Oracle Fusion (OTBI). macOS and Windows.</p>
+PostgreSQL first. Also MySQL / MariaDB, Oracle, SQL Server (beta), DuckDB, SQLite and Oracle Fusion (OTBI). macOS and Windows.</p>
 
 <p align="center">
   <a href="https://github.com/marctalaban/SingularityDB-releases/releases/latest"><b>⬇ Download the latest release</b></a>
@@ -41,6 +41,8 @@ forget when you are tired and the connection says PROD.
 - **Guard rails you cannot forget.** Production is read-only until you unlock it for ten minutes, enforced by the server; writes can be dry-run inside `BEGIN … ROLLBACK`; an `UPDATE` with no `WHERE` asks first.
 - **Share connections without sharing secrets.** Save them to the profile's folder (never passwords) and load them on another machine through a review where *you* tick what changes.
 - **Move data between engines from the export dialog.** PostgreSQL to DuckDB to try a model, a result straight into another database, or a file (CSV, real `.xlsx`, JSON, SQL…).
+- **One script, several connections.** Run it on all of them at once, with a combined result and a confirmation for each production one.
+- **Local history.** Every script keeps its earlier versions: compare and restore them.
 - **No starting over.** Import a DBeaver project's connections, or open its folder in place: your scripts stay where they are.
 - **Local first.** No account, no telemetry, no cloud service. The only network traffic of its own is the update check.
 
@@ -64,9 +66,19 @@ forget when you are tired and the connection says PROD.
 | Engine | What works |
 |---|---|
 | **PostgreSQL** | Everything: SSH tunnel, SSL, manual commit, DBA tools (sessions, locks, sizes, top queries) |
+| **MySQL / MariaDB** | Query, browse, edit, export; SSH tunnel, SSL, manual commit |
 | **DuckDB** | Query, browse, edit, export |
 | **SQLite** | Query, browse, edit, export |
-| **Oracle Fusion (OTBI)** | Read-only SQL, through a BI Publisher report you create once |
+| **Oracle** (12.1+, Free, Autonomous) | Query and browse, PL/SQL blocks, wallets; no Instant Client needed |
+| **SQL Server** (beta) | Query and browse, also Azure SQL; SQL Server logins only for now |
+| **Oracle Fusion (OTBI)** | Read-only SQL, through a BI Publisher report the app can create for you; browse the BI Publisher catalog |
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/engines-dark.png" />
+    <img src="assets/engines-light.png" alt="New connection: pick an engine" width="900" />
+  </picture>
+</p>
 
 ## About this repository
 
